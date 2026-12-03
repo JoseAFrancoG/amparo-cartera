@@ -38,3 +38,19 @@ export const METADATOS_SEVERIDAD: Record<
   media: { etiqueta: "Prioridad media", color: "warning" },
   baja: { etiqueta: "Prioridad baja", color: "info" },
 };
+
+const ETIQUETAS_MOTIVO_PASARELA: Record<string, string> = {
+  insufficient_funds: "fondos insuficientes",
+  card_declined: "tarjeta rechazada",
+  card_expired: "tarjeta vencida",
+  unrecognized_charge: "cargo no reconocido",
+  customer_request: "solicitud del cliente",
+  service_complaint: "queja del servicio",
+  duplicate: "cobro duplicado",
+  rejected: "rechazado",
+};
+
+export function traducirMotivoPasarela(codigo?: string | null): string {
+  if (!codigo) return "sin detalle";
+  return ETIQUETAS_MOTIVO_PASARELA[codigo] ?? codigo;
+}

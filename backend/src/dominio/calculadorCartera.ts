@@ -293,7 +293,7 @@ export function calcularCartera(entrada: EntradaCartera): ReporteCartera {
           categoria: "Pago en disputa",
           severidad: "alta",
           titulo: `Pago en disputa en ${periodo} (${cliente.nombre})`,
-          descripcion: `El pago ${intento.pagoId} tiene disputa abierta (${intento.motivoDisputa ?? "sin motivo"}). Se marca el periodo en mora preventivamente.`,
+          descripcion: `El pago ${intento.pagoId} tiene disputa abierta (${traducirMotivoPasarela(intento.motivoDisputa)}). Se marca el periodo en mora preventivamente.`,
           nombreCliente: cliente.nombre,
           documentoCliente: cliente.documento,
           suscripcionId: cliente.suscripcionId,
@@ -346,7 +346,7 @@ export function calcularCartera(entrada: EntradaCartera): ReporteCartera {
         cubierto = false;
         adeudadoPeriodoCentavos = cliente.valorPlanCentavos;
         const disputa = intentosExitosos.find((intento) => intento.enDisputa)!;
-        motivo = `Pago en disputa preventiva (${disputa.motivoDisputa ?? "disputa"})`;
+        motivo = `Pago en disputa preventiva (${traducirMotivoPasarela(disputa.motivoDisputa)})`;
       } else if (
         intentosExitosos.some(
           (intento) => intento.reembolsadoCentavos >= intento.montoCentavos,
@@ -362,7 +362,9 @@ export function calcularCartera(entrada: EntradaCartera): ReporteCartera {
           ...new Set(
             intentos
               .filter((intento) => intento.estado === "payment.failed")
-              .map((intento) => intento.codigoFallo ?? "rechazado"),
+              .map((intento) =>
+                traducirMotivoPasarela(intento.codigoFallo ?? "rejected"),
+              ),
           ),
         ];
         motivo = `Cobro rechazado (${codigos.join(", ")})`;
@@ -476,7 +478,7 @@ export function calcularCartera(entrada: EntradaCartera): ReporteCartera {
         categoria: "Reembolso huérfano",
         severidad: "media",
         titulo: `Reembolso sin pago origen registrado (${reembolso.reembolsoId})`,
-        descripcion: `Se recibió devolución ${reembolso.reembolsoId} por ${formatearPesosCop(reembolso.montoCentavos)} (motivo: ${reembolso.motivo ?? "N/A"}) sobre ${reembolso.pagoId}, el cual no existe en eventos recibidos.`,
+        descripcion: `Se recibió devolución ${reembolso.reembolsoId} por ${formatearPesosCop(reembolso.montoCentavos)} (motivo: ${traducirMotivoPasarela(reembolso.motivo)}) sobre ${reembolso.pagoId}, el cual no existe en eventos recibidos.`,
         nombreCliente: null,
         documentoCliente: null,
         suscripcionId: null,
@@ -555,4 +557,20 @@ function formatearPesosCop(centavos: number): string {
     currency: "COP",
     maximumFractionDigits: 0,
   }).format(centavos / 100);
+}
+
+const ETIQUETAS_MOTIVO_PASARELA: Record<string, string> = {
+  insufficient_funds: "fondos insuficientes",
+  card_declined: "tarjeta rechazada",
+  card_expired: "tarjeta vencida",
+  unrecognized_charge: "cargo no reconocido",
+  customer_request: "solicitud del cliente",
+  service_complaint: "queja del servicio",
+  duplicate: "cobro duplicado",
+  rejected: "rechazado",
+};
+
+function traducirMotivoPasarela(codigo?: string | null): string {
+  if (!codigo) return "sin detalle";
+  return ETIQUETAS_MOTIVO_PASARELA[codigo] ?? codigo;
 }

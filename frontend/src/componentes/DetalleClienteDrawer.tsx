@@ -14,6 +14,7 @@ import {
   METADATOS_ESTADO,
   formatearFechaHoraBogota,
   formatearPesosCop,
+  traducirMotivoPasarela,
 } from "../formateadores";
 import type { ItemCarteraCliente } from "../tipos";
 
@@ -195,13 +196,13 @@ export function DetalleClienteDrawer({
                       <Typography variant="caption" color="text.secondary">
                         ID: <code>{intento.pagoId}</code>
                         {intento.codigoFallo
-                          ? ` · Motivo: ${intento.codigoFallo}`
+                          ? ` · Motivo: ${traducirMotivoPasarela(intento.codigoFallo)}`
                           : ""}
                         {intento.reembolsadoCentavos > 0
                           ? ` · Reembolsado: ${formatearPesosCop(intento.reembolsadoCentavos)}`
                           : ""}
                         {intento.enDisputa
-                          ? ` · EN DISPUTA (${intento.motivoDisputa ?? "disputa"})`
+                          ? ` · EN DISPUTA (${traducirMotivoPasarela(intento.motivoDisputa)})`
                           : ""}
                       </Typography>
                     </Box>
