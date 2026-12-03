@@ -99,135 +99,155 @@ function comoTextoNoVacio(valor: unknown): string | null {
 export function normalizarEventoWebhook(
   evento: EventoWebhookCrudo,
 ): ResultadoEventoNormalizado {
+  switch (evento.type) {
+    case "payment.succeeded":
+    case "payment.failed":
+      return normalizarPago(evento);
+    case "payment.refunded":
+      return normalizarReembolso(evento);
+    case "payment.disputed":
+      return normalizarDisputa(evento);
+    case "subscription.cancelled":
+      return normalizarCancelacion(evento);
+    default:
+      return {
+        clase: "tipo_desconocido",
+        motivo: `Tipo de evento no soportado (${evento.type}); registrado para revisión.`,
+      };
+  }
+}
+
+function normalizarPago(evento: EventoWebhookCrudo): ResultadoEventoNormalizado {
   const datos = evento.data ?? {};
+  const esExitoso = evento.type === "payment.succeeded";
+  const pagoId = comoTextoNoVacio(datos.payment_id);
+  const suscripcionId = comoTextoNoVacio(datos.subscription_id);
+  const documentoCliente = comoTextoNoVacio(datos.customer_document) ?? "";
+  const ocurridoEn = comoTextoNoVacio(
+    esExitoso ? datos.paid_at : datos.failed_at,
+  );
+  const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
+  const montoCentavos = convertirMontoACentavos(
+    datos.amount,
+    evento.api_version,
+  );
 
-  if (evento.type === "payment.succeeded" || evento.type === "payment.failed") {
-    const esExitoso = evento.type === "payment.succeeded";
-    const pagoId = comoTextoNoVacio(datos.payment_id);
-    const suscripcionId = comoTextoNoVacio(datos.subscription_id);
-    const documentoCliente = comoTextoNoVacio(datos.customer_document) ?? "";
-    const ocurridoEn = comoTextoNoVacio(
-      esExitoso ? datos.paid_at : datos.failed_at,
-    );
-    const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
-    const montoCentavos = convertirMontoACentavos(
-      datos.amount,
-      evento.api_version,
-    );
-
-    if (!pagoId || !suscripcionId || !ocurridoEn || montoCentavos === null) {
-      return {
-        clase: "cuarentena",
-        motivo: `Evento ${evento.type} incompleto: faltan campos obligatorios (payment_id, subscription_id, amount o fecha).`,
-      };
-    }
-
-    const periodoCrudo = comoTextoNoVacio(datos.billing_period);
-    const periodoFacturacion =
-      periodoCrudo ?? convertirAPeriodoBogota(ocurridoEn);
-
+  if (!pagoId || !suscripcionId || !ocurridoEn || montoCentavos === null) {
     return {
-      clase: "pago",
-      pago: {
-        pagoId,
-        suscripcionId,
-        documentoCliente,
-        estado: esExitoso ? "payment.succeeded" : "payment.failed",
-        montoCentavos,
-        moneda,
-        periodoFacturacion,
-        codigoFallo: esExitoso ? null : comoTextoNoVacio(datos.failure_code),
-        ocurridoEn,
-        versionApi: evento.api_version,
-      },
+      clase: "cuarentena",
+      motivo: `Evento ${evento.type} incompleto: faltan campos obligatorios (payment_id, subscription_id, amount o fecha).`,
     };
   }
 
-  if (evento.type === "payment.refunded") {
-    const reembolsoId = comoTextoNoVacio(datos.refund_id);
-    const pagoId = comoTextoNoVacio(datos.payment_id);
-    const reembolsadoEn = comoTextoNoVacio(datos.refunded_at);
-    const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
-    const montoCentavos = convertirMontoACentavos(
-      datos.amount,
-      evento.api_version,
-    );
+  const periodoCrudo = comoTextoNoVacio(datos.billing_period);
+  const periodoFacturacion =
+    periodoCrudo ?? convertirAPeriodoBogota(ocurridoEn);
 
-    if (!reembolsoId || !pagoId || !reembolsadoEn || montoCentavos === null) {
-      return {
-        clase: "cuarentena",
-        motivo: "Evento payment.refunded incompleto.",
-      };
-    }
+  return {
+    clase: "pago",
+    pago: {
+      pagoId,
+      suscripcionId,
+      documentoCliente,
+      estado: esExitoso ? "payment.succeeded" : "payment.failed",
+      montoCentavos,
+      moneda,
+      periodoFacturacion,
+      codigoFallo: esExitoso ? null : comoTextoNoVacio(datos.failure_code),
+      ocurridoEn,
+      versionApi: evento.api_version,
+    },
+  };
+}
 
+function normalizarReembolso(
+  evento: EventoWebhookCrudo,
+): ResultadoEventoNormalizado {
+  const datos = evento.data ?? {};
+  const reembolsoId = comoTextoNoVacio(datos.refund_id);
+  const pagoId = comoTextoNoVacio(datos.payment_id);
+  const reembolsadoEn = comoTextoNoVacio(datos.refunded_at);
+  const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
+  const montoCentavos = convertirMontoACentavos(
+    datos.amount,
+    evento.api_version,
+  );
+
+  if (!reembolsoId || !pagoId || !reembolsadoEn || montoCentavos === null) {
     return {
-      clase: "reembolso",
-      reembolso: {
-        reembolsoId,
-        pagoId,
-        montoCentavos,
-        moneda,
-        motivo: comoTextoNoVacio(datos.reason),
-        reembolsadoEn,
-      },
-    };
-  }
-
-  if (evento.type === "payment.disputed") {
-    const disputaId = comoTextoNoVacio(datos.dispute_id);
-    const pagoId = comoTextoNoVacio(datos.payment_id);
-    const abiertaEn = comoTextoNoVacio(datos.opened_at) ?? evento.created_at;
-    const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
-    const montoCentavos = convertirMontoACentavos(
-      datos.amount,
-      evento.api_version,
-    );
-
-    if (!disputaId || !pagoId || montoCentavos === null) {
-      return {
-        clase: "cuarentena",
-        motivo: "Evento payment.disputed incompleto.",
-      };
-    }
-
-    return {
-      clase: "disputa",
-      disputa: {
-        disputaId,
-        pagoId,
-        montoCentavos,
-        moneda,
-        motivo: comoTextoNoVacio(datos.reason),
-        abiertaEn,
-      },
-    };
-  }
-
-  if (evento.type === "subscription.cancelled") {
-    const suscripcionId = comoTextoNoVacio(datos.subscription_id);
-    const efectivaEn = comoTextoNoVacio(datos.effective_at);
-    const documentoCliente = comoTextoNoVacio(datos.customer_document) ?? "";
-
-    if (!suscripcionId || !efectivaEn) {
-      return {
-        clase: "cuarentena",
-        motivo: "Evento subscription.cancelled incompleto.",
-      };
-    }
-
-    return {
-      clase: "cancelacion",
-      cancelacion: {
-        suscripcionId,
-        documentoCliente,
-        motivo: comoTextoNoVacio(datos.reason),
-        efectivaEn,
-      },
+      clase: "cuarentena",
+      motivo: "Evento payment.refunded incompleto.",
     };
   }
 
   return {
-    clase: "tipo_desconocido",
-    motivo: `Tipo de evento no soportado (${evento.type}); registrado para revisión.`,
+    clase: "reembolso",
+    reembolso: {
+      reembolsoId,
+      pagoId,
+      montoCentavos,
+      moneda,
+      motivo: comoTextoNoVacio(datos.reason),
+      reembolsadoEn,
+    },
+  };
+}
+
+function normalizarDisputa(
+  evento: EventoWebhookCrudo,
+): ResultadoEventoNormalizado {
+  const datos = evento.data ?? {};
+  const disputaId = comoTextoNoVacio(datos.dispute_id);
+  const pagoId = comoTextoNoVacio(datos.payment_id);
+  const abiertaEn = comoTextoNoVacio(datos.opened_at) ?? evento.created_at;
+  const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
+  const montoCentavos = convertirMontoACentavos(
+    datos.amount,
+    evento.api_version,
+  );
+
+  if (!disputaId || !pagoId || montoCentavos === null) {
+    return {
+      clase: "cuarentena",
+      motivo: "Evento payment.disputed incompleto.",
+    };
+  }
+
+  return {
+    clase: "disputa",
+    disputa: {
+      disputaId,
+      pagoId,
+      montoCentavos,
+      moneda,
+      motivo: comoTextoNoVacio(datos.reason),
+      abiertaEn,
+    },
+  };
+}
+
+function normalizarCancelacion(
+  evento: EventoWebhookCrudo,
+): ResultadoEventoNormalizado {
+  const datos = evento.data ?? {};
+  const suscripcionId = comoTextoNoVacio(datos.subscription_id);
+  const efectivaEn = comoTextoNoVacio(datos.effective_at);
+  const documentoCliente = comoTextoNoVacio(datos.customer_document) ?? "";
+
+  if (!suscripcionId || !efectivaEn) {
+    return {
+      clase: "cuarentena",
+      motivo: "Evento subscription.cancelled incompleto.",
+    };
+  }
+
+  return {
+    clase: "cancelacion",
+    cancelacion: {
+      suscripcionId,
+      documentoCliente,
+      motivo: comoTextoNoVacio(datos.reason),
+      efectivaEn,
+    },
   };
 }

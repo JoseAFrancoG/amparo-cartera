@@ -1,11 +1,19 @@
-import type { FastifyInstance } from "fastify";
+import type { FastifyPluginAsync } from "fastify";
 import type { EventoWebhookCrudo } from "../dominio/tipos.js";
-import { ingerirEventoWebhook } from "../servicios/servicioIngesta.js";
+import { ErrorValidacion } from "../errores.js";
+import type { ServicioIngesta } from "../servicios/servicioIngesta.js";
 
-export async function rutasWebhooks(aplicacion: FastifyInstance): Promise<void> {
+interface OpcionesRutasWebhooks {
+  servicioIngesta: ServicioIngesta;
+}
+
+export const rutasWebhooks: FastifyPluginAsync<OpcionesRutasWebhooks> = async (
+  aplicacion,
+  opciones,
+) => {
   aplicacion.post<{ Body: EventoWebhookCrudo }>(
     "/webhooks/pagonorte",
-    async (solicitud, respuesta) => {
+    async (solicitud) => {
       const cuerpo = solicitud.body;
 
       if (
@@ -13,13 +21,10 @@ export async function rutasWebhooks(aplicacion: FastifyInstance): Promise<void> 
         typeof cuerpo.id !== "string" ||
         typeof cuerpo.type !== "string"
       ) {
-        return respuesta.status(400).send({
-          error: "Carga útil inválida: falta id o type",
-        });
+        throw new ErrorValidacion("Carga útil inválida: falta id o type");
       }
 
-      const resultado = await ingerirEventoWebhook(cuerpo);
-      return respuesta.status(200).send(resultado);
+      return opciones.servicioIngesta.ingerirEvento(cuerpo);
     },
   );
-}
+};
