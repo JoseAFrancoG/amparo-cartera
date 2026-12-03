@@ -1,7 +1,6 @@
 import {
   convertirAFechaBogota,
   convertirAPeriodoBogota,
-  normalizarDigitosDocumento,
 } from "../fechas.js";
 import type {
   CasoRevision,
@@ -11,23 +10,34 @@ import type {
   RegistroEventoCuarentena,
   RegistroPago,
 } from "../tipos.js";
-import { formatearPesosCop, traducirMotivoPasarela } from "./utilidades.js";
+import type { Centavos } from "../valores/dinero.js";
+import {
+  crearCentavos,
+  diferenciaCentavos,
+  formatearCop,
+} from "../valores/dinero.js";
+import { sonMismoDocumento } from "../valores/documento.js";
+import type { PeriodoFacturacion } from "../valores/periodo.js";
+import { traducirMotivoPasarela } from "./utilidades.js";
 
 export interface ContextoAnomaliasSuscripcion {
   cliente: RegistroCliente;
   pagosSuscripcion: RegistroPago[];
-  periodosExigibles: Array<{ periodo: string; fechaExigible: string }>;
+  periodosExigibles: Array<{
+    periodo: PeriodoFacturacion;
+    fechaExigible: string;
+  }>;
   cancelacion: RegistroCancelacion | null;
   fechaCancelacion: string | null;
 }
 
 export interface ContextoAnomaliaPeriodo {
   cliente: RegistroCliente;
-  periodo: string;
+  periodo: PeriodoFacturacion;
   exitosos: DetallePagoPeriodo[];
   elegibles: DetallePagoPeriodo[];
-  montoElegibleCentavos: number;
-  totalNetoCentavos: number;
+  montoElegibleCentavos: Centavos;
+  totalNetoCentavos: Centavos;
 }
 
 type DetectorSuscripcion = (
@@ -98,10 +108,8 @@ function detectarFormatoDocumento(
 
   if (variacionesDoc.length === 0) return [];
 
-  const mismosDigitos = variacionesDoc.every(
-    (documento) =>
-      normalizarDigitosDocumento(documento) ===
-      normalizarDigitosDocumento(cliente.documento),
+  const mismosDigitos = variacionesDoc.every((documento) =>
+    sonMismoDocumento(documento, cliente.documento),
   );
 
   return [
@@ -148,7 +156,10 @@ function detectarSinEventos(
       documentoCliente: cliente.documento,
       suscripcionId: cliente.suscripcionId,
       periodo: periodosExigibles.map((periodo) => periodo.periodo).join(", "),
-      montoCentavos: periodosExigibles.length * cliente.valorPlanCentavos,
+      montoCentavos: crearCentavos(
+        periodosExigibles.length * cliente.valorPlanCentavos,
+        `monto sin cobros de ${cliente.suscripcionId}`,
+      ),
       accionSugerida:
         "Verificar si la suscripción quedó activa en PagoNorte o si falló la programación de cobros.",
     },
@@ -208,7 +219,11 @@ function detectarDobleCobro(
       documentoCliente: cliente.documento,
       suscripcionId: cliente.suscripcionId,
       periodo,
-      montoCentavos: totalNetoCentavos - cliente.valorPlanCentavos,
+      montoCentavos: diferenciaCentavos(
+        totalNetoCentavos,
+        cliente.valorPlanCentavos,
+        `excedente por doble cobro de ${cliente.suscripcionId}`,
+      ),
       accionSugerida:
         "Revisar cobro duplicado y tramitar reembolso del excedente al cliente.",
     },
@@ -231,7 +246,7 @@ function detectarReembolsosParciales(
       categoria: "Reembolso parcial",
       severidad: "media",
       titulo: `Reembolso parcial en ${periodo} (${cliente.nombre})`,
-      descripcion: `Pago ${intento.pagoId} de ${formatearPesosCop(intento.montoCentavos)} tuvo devolución parcial de ${formatearPesosCop(intento.reembolsadoCentavos)}. Periodo sigue cubierto según regla vigente.`,
+      descripcion: `Pago ${intento.pagoId} de ${formatearCop(intento.montoCentavos)} tuvo devolución parcial de ${formatearCop(intento.reembolsadoCentavos)}. Periodo sigue cubierto según regla vigente.`,
       nombreCliente: cliente.nombre,
       documentoCliente: cliente.documento,
       suscripcionId: cliente.suscripcionId,
@@ -277,7 +292,11 @@ function detectarPagoInsuficiente(
     return [];
   }
 
-  const faltante = cliente.valorPlanCentavos - montoElegibleCentavos;
+  const faltante = diferenciaCentavos(
+    cliente.valorPlanCentavos,
+    montoElegibleCentavos,
+    `faltante por pago insuficiente de ${cliente.suscripcionId}`,
+  );
 
   return [
     {
@@ -285,7 +304,7 @@ function detectarPagoInsuficiente(
       categoria: "Pago insuficiente",
       severidad: "alta",
       titulo: `Pago inferior al valor del plan en ${periodo} (${cliente.nombre})`,
-      descripcion: `Pagó ${formatearPesosCop(montoElegibleCentavos)} frente a un plan de ${formatearPesosCop(cliente.valorPlanCentavos)} (faltante ${formatearPesosCop(faltante)}). Marcado en mora.`,
+      descripcion: `Pagó ${formatearCop(montoElegibleCentavos)} frente a un plan de ${formatearCop(cliente.valorPlanCentavos)} (faltante ${formatearCop(faltante)}). Marcado en mora.`,
       nombreCliente: cliente.nombre,
       documentoCliente: cliente.documento,
       suscripcionId: cliente.suscripcionId,

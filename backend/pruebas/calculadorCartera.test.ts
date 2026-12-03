@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { calcularCartera } from "../src/dominio/calculadorCartera.js";
 import { normalizarEventoWebhook } from "../src/dominio/normalizadorEventos.js";
+import { crearCentavos } from "../src/dominio/valores/dinero.js";
 import type {
   EventoWebhookCrudo,
   RegistroCancelacion,
@@ -40,7 +41,7 @@ function cargarDatosRealesComoIngeridos() {
         documento,
         nombre,
         plan,
-        valorPlanCentavos: Math.round(Number(valorPlan) * 100),
+        valorPlanCentavos: crearCentavos(Math.round(Number(valorPlan) * 100)),
         fechaInicio,
         diaCobro: Number(diaCobro),
         suscripcionId,

@@ -23,3 +23,15 @@ export class ErrorNoEncontrado extends ErrorDominio {
     super(message, 404);
   }
 }
+
+/**
+ * El almacenamiento devolvió datos que violan una invariante del dominio
+ * (por ejemplo, un pago sin la fecha que corresponde a su estado).
+ * No es un error del cliente: el manejador global lo registra y responde 500.
+ */
+export class ErrorIntegridadDatos extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = new.target.name;
+  }
+}

@@ -1,5 +1,18 @@
-import { convertirAPeriodoBogota } from "./fechas.js";
-import type { EstadoPago, EventoWebhookCrudo } from "./tipos.js";
+import type {
+  EstadoPago,
+  EventoWebhookCrudo,
+  VersionApi,
+} from "./tipos.js";
+import {
+  crearCentavosNoNegativos,
+  type Centavos,
+} from "./valores/dinero.js";
+import {
+  crearPeriodo,
+  esPeriodoValido,
+  periodoDesdeFechaBogota,
+  type PeriodoFacturacion,
+} from "./valores/periodo.js";
 
 export type ResultadoEventoNormalizado =
   | {
@@ -9,12 +22,12 @@ export type ResultadoEventoNormalizado =
         suscripcionId: string;
         documentoCliente: string;
         estado: EstadoPago;
-        montoCentavos: number;
+        montoCentavos: Centavos;
         moneda: string;
-        periodoFacturacion: string;
+        periodoFacturacion: PeriodoFacturacion;
         codigoFallo: string | null;
         ocurridoEn: string;
-        versionApi: string;
+        versionApi: VersionApi;
       };
     }
   | {
@@ -22,7 +35,7 @@ export type ResultadoEventoNormalizado =
       reembolso: {
         reembolsoId: string;
         pagoId: string;
-        montoCentavos: number;
+        montoCentavos: Centavos;
         moneda: string;
         motivo: string | null;
         reembolsadoEn: string;
@@ -33,7 +46,7 @@ export type ResultadoEventoNormalizado =
       disputa: {
         disputaId: string;
         pagoId: string;
-        montoCentavos: number;
+        montoCentavos: Centavos;
         moneda: string;
         motivo: string | null;
         abiertaEn: string;
@@ -64,14 +77,17 @@ export type ResultadoEventoNormalizado =
  */
 export function convertirMontoACentavos(
   montoCrudo: unknown,
-  versionApi: string,
-): number | null {
+  versionApi: VersionApi,
+): Centavos | null {
   if (
     typeof montoCrudo === "number" &&
     Number.isInteger(montoCrudo) &&
     montoCrudo >= 0
   ) {
-    return versionApi === "2024-06" ? montoCrudo * 100 : montoCrudo;
+    return crearCentavosNoNegativos(
+      versionApi === "2024-06" ? montoCrudo * 100 : montoCrudo,
+      "monto de evento",
+    );
   }
 
   if (typeof montoCrudo === "string") {
@@ -82,9 +98,12 @@ export function convertirMontoACentavos(
     const parteEntera = Number(coincidencia[1]);
     const decimales = (coincidencia[2] ?? "").padEnd(2, "0");
     if (versionApi === "2024-06") {
-      return parteEntera * 100 + Number(decimales);
+      return crearCentavosNoNegativos(
+        parteEntera * 100 + Number(decimales),
+        "monto de evento",
+      );
     }
-    return parteEntera;
+    return crearCentavosNoNegativos(parteEntera, "monto de evento");
   }
 
   return null;
@@ -140,8 +159,18 @@ function normalizarPago(evento: EventoWebhookCrudo): ResultadoEventoNormalizado 
   }
 
   const periodoCrudo = comoTextoNoVacio(datos.billing_period);
-  const periodoFacturacion =
-    periodoCrudo ?? convertirAPeriodoBogota(ocurridoEn);
+  const periodoFacturacion = periodoCrudo
+    ? esPeriodoValido(periodoCrudo)
+      ? crearPeriodo(periodoCrudo, `billing_period de ${pagoId}`)
+      : null
+    : periodoDesdeFechaBogota(ocurridoEn);
+
+  if (!periodoFacturacion) {
+    return {
+      clase: "cuarentena",
+      motivo: `Evento ${evento.type} con billing_period inválido (${periodoCrudo ?? "vacío"}).`,
+    };
+  }
 
   return {
     clase: "pago",

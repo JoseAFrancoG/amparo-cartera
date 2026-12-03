@@ -1,3 +1,5 @@
+import { crearPeriodo, type PeriodoFacturacion } from "./valores/periodo.js";
+
 const ZONA_HORARIA_BOGOTA = "America/Bogota";
 
 const formateadorFechaBogota = new Intl.DateTimeFormat("en-CA", {
@@ -6,6 +8,11 @@ const formateadorFechaBogota = new Intl.DateTimeFormat("en-CA", {
   month: "2-digit",
   day: "2-digit",
 });
+
+/** Indica si una cadena es una marca de tiempo que `Date` puede interpretar. */
+export function esMarcaTiempoValida(marcaTiempoIso: string): boolean {
+  return !Number.isNaN(new Date(marcaTiempoIso).getTime());
+}
 
 /**
  * Convierte una marca de tiempo ISO-8601 UTC a formato AAAA-MM-DD en hora de Bogotá.
@@ -42,7 +49,7 @@ export function obtenerPeriodosExigibles(
   diaCobro: number,
   fechaCorte: string,
   fechaCancelacionBogota?: string | null,
-): Array<{ periodo: string; fechaExigible: string }> {
+): Array<{ periodo: PeriodoFacturacion; fechaExigible: string }> {
   const [anioInicio, mesInicio] = fechaInicio.split("-").map(Number);
   const [anioCorte, mesCorte] = fechaCorte.split("-").map(Number);
 
@@ -51,7 +58,10 @@ export function obtenerPeriodosExigibles(
       ? fechaCancelacionBogota
       : fechaCorte;
 
-  const periodos: Array<{ periodo: string; fechaExigible: string }> = [];
+  const periodos: Array<{
+    periodo: PeriodoFacturacion;
+    fechaExigible: string;
+  }> = [];
 
   let anio = anioInicio;
   let mes = mesInicio;
@@ -59,7 +69,10 @@ export function obtenerPeriodosExigibles(
   while (anio < anioCorte || (anio === anioCorte && mes <= mesCorte)) {
     const dia = Math.min(diaCobro, obtenerDiasDelMes(anio, mes));
     const fechaExigible = `${anio}-${completarDosDigitos(mes)}-${completarDosDigitos(dia)}`;
-    const periodo = `${anio}-${completarDosDigitos(mes)}`;
+    const periodo = crearPeriodo(
+      `${anio}-${completarDosDigitos(mes)}`,
+      "periodo exigible",
+    );
 
     if (fechaExigible >= fechaInicio && fechaExigible <= limiteEfectivo) {
       periodos.push({ periodo, fechaExigible });

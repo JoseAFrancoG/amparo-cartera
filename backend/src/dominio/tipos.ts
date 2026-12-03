@@ -1,4 +1,12 @@
-export type VersionApi = "2026-01" | "2024-06" | string;
+import type { Centavos } from "./valores/dinero.js";
+import type { PeriodoFacturacion } from "./valores/periodo.js";
+
+/**
+ * Versiones de API conocidas. El contrato de PagoNorte puede enviar otras;
+ * en ese caso se conserva el texto original y se aplica la semántica de
+ * `2026-01` (monto entero en centavos).
+ */
+export type VersionApi = "2026-01" | "2024-06" | (string & {});
 
 /** Estructura cruda de notificación enviada por PagoNorte (contrato externo). */
 export interface EventoWebhookCrudo {
@@ -6,7 +14,7 @@ export interface EventoWebhookCrudo {
   api_version: VersionApi;
   type: string;
   created_at: string;
-  data: Record<string, unknown>;
+  data?: Record<string, unknown> | null;
 }
 
 export interface RegistroCliente {
@@ -14,7 +22,7 @@ export interface RegistroCliente {
   documento: string;
   nombre: string;
   plan: string;
-  valorPlanCentavos: number;
+  valorPlanCentavos: Centavos;
   fechaInicio: string; // AAAA-MM-DD
   diaCobro: number;
 }
@@ -26,19 +34,19 @@ export interface RegistroPago {
   suscripcionId: string;
   documentoCliente: string;
   estado: EstadoPago;
-  montoCentavos: number;
+  montoCentavos: Centavos;
   moneda: string;
-  periodoFacturacion: string;
+  periodoFacturacion: PeriodoFacturacion;
   codigoFallo: string | null;
   ocurridoEn: string; // ISO UTC
-  versionApi: string;
+  versionApi: VersionApi;
   primerEventoId: string;
 }
 
 export interface RegistroReembolso {
   reembolsoId: string;
   pagoId: string;
-  montoCentavos: number;
+  montoCentavos: Centavos;
   moneda: string;
   motivo: string | null;
   reembolsadoEn: string; // ISO UTC
@@ -48,7 +56,7 @@ export interface RegistroReembolso {
 export interface RegistroDisputa {
   disputaId: string;
   pagoId: string;
-  montoCentavos: number;
+  montoCentavos: Centavos;
   moneda: string;
   motivo: string | null;
   abiertaEn: string; // ISO UTC
@@ -77,25 +85,25 @@ export type EstadoCliente = "AL_DIA" | "EN_MORA" | "CANCELADO";
 export interface DetallePagoPeriodo {
   pagoId: string;
   estado: EstadoPago;
-  montoCentavos: number;
-  reembolsadoCentavos: number;
-  netoCentavos: number;
+  montoCentavos: Centavos;
+  reembolsadoCentavos: Centavos;
+  netoCentavos: Centavos;
   enDisputa: boolean;
   motivoDisputa: string | null;
   codigoFallo: string | null;
   ocurridoEn: string;
-  versionApi: string;
+  versionApi: VersionApi;
 }
 
 export interface DetalleEstadoPeriodo {
-  periodo: string;
+  periodo: PeriodoFacturacion;
   fechaExigible: string;
   cubierto: boolean;
   motivo: string;
-  esperadoCentavos: number;
-  aprobadoCentavos: number;
-  reembolsadoCentavos: number;
-  netoCentavos: number;
+  esperadoCentavos: Centavos;
+  aprobadoCentavos: Centavos;
+  reembolsadoCentavos: Centavos;
+  netoCentavos: Centavos;
   intentos: DetallePagoPeriodo[];
 }
 
@@ -103,27 +111,27 @@ export interface ItemCarteraCliente {
   documento: string;
   nombre: string;
   plan: string;
-  valorPlanCentavos: number;
+  valorPlanCentavos: Centavos;
   fechaInicio: string;
   diaCobro: number;
   suscripcionId: string;
   estado: EstadoCliente;
   canceladoEn: string | null;
-  periodosAdeudados: string[];
-  montoAdeudadoCentavos: number;
+  periodosAdeudados: PeriodoFacturacion[];
+  montoAdeudadoCentavos: Centavos;
   motivosMora: string[];
   periodos: DetalleEstadoPeriodo[];
 }
 
 export interface ResumenRecaudoPeriodo {
-  periodo: string;
-  cobradoBrutoCentavos: number;
-  reembolsadoCentavos: number;
-  recaudoNetoCentavos: number;
+  periodo: PeriodoFacturacion;
+  cobradoBrutoCentavos: Centavos;
+  reembolsadoCentavos: Centavos;
+  recaudoNetoCentavos: Centavos;
   cantidadPagosAprobados: number;
   cantidadReembolsos: number;
-  cobradoHuerfanoCentavos: number;
-  reembolsadoHuerfanoCentavos: number;
+  cobradoHuerfanoCentavos: Centavos;
+  reembolsadoHuerfanoCentavos: Centavos;
 }
 
 export type SeveridadRevision = "alta" | "media" | "baja";
@@ -138,7 +146,7 @@ export interface CasoRevision {
   documentoCliente: string | null;
   suscripcionId: string | null;
   periodo: string | null;
-  montoCentavos: number | null;
+  montoCentavos: Centavos | null;
   accionSugerida: string;
 }
 
@@ -150,8 +158,8 @@ export interface ReporteCartera {
     alDia: number;
     enMora: number;
     cancelados: number;
-    recaudoNetoTotalCentavos: number;
-    saldoMoraTotalCentavos: number;
+    recaudoNetoTotalCentavos: Centavos;
+    saldoMoraTotalCentavos: Centavos;
     casosParaRevisar: number;
   };
   clientes: ItemCarteraCliente[];

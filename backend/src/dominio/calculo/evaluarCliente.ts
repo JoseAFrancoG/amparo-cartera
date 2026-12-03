@@ -12,12 +12,19 @@ import type {
   RegistroPago,
 } from "../tipos.js";
 import {
+  CERO_CENTAVOS,
+  crearCentavos,
+  sumarCentavos,
+  type Centavos,
+} from "../valores/dinero.js";
+import type { PeriodoFacturacion } from "../valores/periodo.js";
+import {
   detectarAnomaliasPeriodo,
   detectarAnomaliasSuscripcion,
 } from "./anomalias.js";
 import { resolverCoberturaPeriodo } from "./cobertura.js";
 import type { ContextoCalculo } from "./contexto.js";
-import { sumar } from "./utilidades.js";
+import { totalizarCentavos } from "./utilidades.js";
 
 export function evaluarCliente(
   cliente: RegistroCliente,
@@ -48,9 +55,9 @@ export function evaluarCliente(
   });
 
   const detallePeriodos: DetalleEstadoPeriodo[] = [];
-  const periodosAdeudados: string[] = [];
+  const periodosAdeudados: PeriodoFacturacion[] = [];
   const motivosMora: string[] = [];
-  let montoAdeudadoCentavos = 0;
+  let montoAdeudadoCentavos = CERO_CENTAVOS;
 
   for (const { periodo, fechaExigible } of periodosExigibles) {
     const pagosPeriodo = pagosSuscripcion.filter(
@@ -69,7 +76,10 @@ export function evaluarCliente(
 
     if (!detalle.cubierto) {
       periodosAdeudados.push(periodo);
-      montoAdeudadoCentavos += adeudadoCentavos;
+      montoAdeudadoCentavos = sumarCentavos([
+        montoAdeudadoCentavos,
+        adeudadoCentavos,
+      ]);
       motivosMora.push(`${periodo}: ${detalle.motivo}`);
     }
   }
@@ -102,25 +112,28 @@ export function evaluarCliente(
 
 function evaluarPeriodo(
   cliente: RegistroCliente,
-  periodo: string,
+  periodo: PeriodoFacturacion,
   fechaExigible: string,
   pagosPeriodo: RegistroPago[],
   contexto: ContextoCalculo,
 ): {
   detalle: DetalleEstadoPeriodo;
-  adeudadoCentavos: number;
+  adeudadoCentavos: Centavos;
   casosPeriodo: CasoRevision[];
 } {
   const intentos: DetallePagoPeriodo[] = pagosPeriodo.map((pago) => {
-    const reembolsadoCentavos = sumar(
+    const reembolsadoCentavos = totalizarCentavos(
       contexto.reembolsosPorPago.get(pago.pagoId) ?? [],
       (reembolso) => reembolso.montoCentavos,
     );
     const disputas = contexto.disputasPorPago.get(pago.pagoId) ?? [];
     const netoCentavos =
       pago.estado === "payment.succeeded"
-        ? Math.max(0, pago.montoCentavos - reembolsadoCentavos)
-        : 0;
+        ? crearCentavos(
+            Math.max(0, pago.montoCentavos - reembolsadoCentavos),
+            `neto del pago ${pago.pagoId}`,
+          )
+        : CERO_CENTAVOS;
 
     return {
       pagoId: pago.pagoId,
@@ -144,19 +157,19 @@ function evaluarPeriodo(
       !intento.enDisputa &&
       intento.reembolsadoCentavos < intento.montoCentavos,
   );
-  const montoElegibleCentavos = sumar(
+  const montoElegibleCentavos = totalizarCentavos(
     elegibles,
     (intento) => intento.montoCentavos,
   );
-  const totalAprobadoCentavos = sumar(
+  const totalAprobadoCentavos = totalizarCentavos(
     exitosos,
     (intento) => intento.montoCentavos,
   );
-  const totalReembolsadoCentavos = sumar(
+  const totalReembolsadoCentavos = totalizarCentavos(
     exitosos,
     (intento) => intento.reembolsadoCentavos,
   );
-  const totalNetoCentavos = sumar(
+  const totalNetoCentavos = totalizarCentavos(
     exitosos,
     (intento) => intento.netoCentavos,
   );

@@ -1,12 +1,26 @@
-import { convertirAPeriodoBogota } from "../fechas.js";
 import type {
   CasoRevision,
   RegistroPago,
   RegistroReembolso,
   ResumenRecaudoPeriodo,
 } from "../tipos.js";
+import { crearCentavos, formatearCop } from "../valores/dinero.js";
+import {
+  periodoDesdeFechaBogota,
+  type PeriodoFacturacion,
+} from "../valores/periodo.js";
 import type { ContextoCalculo } from "./contexto.js";
-import { formatearPesosCop, traducirMotivoPasarela } from "./utilidades.js";
+import { traducirMotivoPasarela } from "./utilidades.js";
+
+interface AcumuladorRecaudo {
+  periodo: PeriodoFacturacion;
+  cobradoBrutoCentavos: number;
+  reembolsadoCentavos: number;
+  cantidadPagosAprobados: number;
+  cantidadReembolsos: number;
+  cobradoHuerfanoCentavos: number;
+  reembolsadoHuerfanoCentavos: number;
+}
 
 export function calcularRecaudoPorPeriodo(
   pagosActivos: RegistroPago[],
@@ -16,17 +30,16 @@ export function calcularRecaudoPorPeriodo(
   recaudoPorPeriodo: ResumenRecaudoPeriodo[];
   casosHuerfanos: CasoRevision[];
 } {
-  const mapa = new Map<string, ResumenRecaudoPeriodo>();
+  const mapa = new Map<PeriodoFacturacion, AcumuladorRecaudo>();
   const casosHuerfanos: CasoRevision[] = [];
 
-  const obtenerResumen = (periodo: string): ResumenRecaudoPeriodo => {
+  const obtenerResumen = (periodo: PeriodoFacturacion): AcumuladorRecaudo => {
     let resumen = mapa.get(periodo);
     if (!resumen) {
       resumen = {
         periodo,
         cobradoBrutoCentavos: 0,
         reembolsadoCentavos: 0,
-        recaudoNetoCentavos: 0,
         cantidadPagosAprobados: 0,
         cantidadReembolsos: 0,
         cobradoHuerfanoCentavos: 0,
@@ -50,7 +63,7 @@ export function calcularRecaudoPorPeriodo(
         categoria: "Suscripción desconocida",
         severidad: "media",
         titulo: `Pago recibido de suscripción no registrada (${pago.suscripcionId})`,
-        descripcion: `Pago ${pago.pagoId} por ${formatearPesosCop(pago.montoCentavos)} (doc ${pago.documentoCliente || "N/A"}) en ${pago.periodoFacturacion} no corresponde a ningún cliente de clientes.csv.`,
+        descripcion: `Pago ${pago.pagoId} por ${formatearCop(pago.montoCentavos)} (doc ${pago.documentoCliente || "N/A"}) en ${pago.periodoFacturacion} no corresponde a ningún cliente de clientes.csv.`,
         nombreCliente: null,
         documentoCliente: pago.documentoCliente || null,
         suscripcionId: pago.suscripcionId,
@@ -66,7 +79,7 @@ export function calcularRecaudoPorPeriodo(
     const pagoPadre = contexto.pagoPorId.get(reembolso.pagoId);
     const periodo = pagoPadre
       ? pagoPadre.periodoFacturacion
-      : convertirAPeriodoBogota(reembolso.reembolsadoEn);
+      : periodoDesdeFechaBogota(reembolso.reembolsadoEn);
 
     const resumen = obtenerResumen(periodo);
     resumen.reembolsadoCentavos += reembolso.montoCentavos;
@@ -79,7 +92,7 @@ export function calcularRecaudoPorPeriodo(
         categoria: "Reembolso huérfano",
         severidad: "media",
         titulo: `Reembolso sin pago origen registrado (${reembolso.reembolsoId})`,
-        descripcion: `Se recibió devolución ${reembolso.reembolsoId} por ${formatearPesosCop(reembolso.montoCentavos)} (motivo: ${traducirMotivoPasarela(reembolso.motivo)}) sobre ${reembolso.pagoId}, el cual no existe en eventos recibidos.`,
+        descripcion: `Se recibió devolución ${reembolso.reembolsoId} por ${formatearCop(reembolso.montoCentavos)} (motivo: ${traducirMotivoPasarela(reembolso.motivo)}) sobre ${reembolso.pagoId}, el cual no existe en eventos recibidos.`,
         nombreCliente: null,
         documentoCliente: null,
         suscripcionId: null,
@@ -90,11 +103,31 @@ export function calcularRecaudoPorPeriodo(
     }
   }
 
-  const recaudoPorPeriodo = [...mapa.values()]
+  const recaudoPorPeriodo: ResumenRecaudoPeriodo[] = [...mapa.values()]
     .map((resumen) => ({
-      ...resumen,
-      recaudoNetoCentavos:
+      periodo: resumen.periodo,
+      cobradoBrutoCentavos: crearCentavos(
+        resumen.cobradoBrutoCentavos,
+        `cobrado bruto ${resumen.periodo}`,
+      ),
+      reembolsadoCentavos: crearCentavos(
+        resumen.reembolsadoCentavos,
+        `reembolsado ${resumen.periodo}`,
+      ),
+      recaudoNetoCentavos: crearCentavos(
         resumen.cobradoBrutoCentavos - resumen.reembolsadoCentavos,
+        `recaudo neto ${resumen.periodo}`,
+      ),
+      cantidadPagosAprobados: resumen.cantidadPagosAprobados,
+      cantidadReembolsos: resumen.cantidadReembolsos,
+      cobradoHuerfanoCentavos: crearCentavos(
+        resumen.cobradoHuerfanoCentavos,
+        `cobrado huérfano ${resumen.periodo}`,
+      ),
+      reembolsadoHuerfanoCentavos: crearCentavos(
+        resumen.reembolsadoHuerfanoCentavos,
+        `reembolsado huérfano ${resumen.periodo}`,
+      ),
     }))
     .sort((a, b) => a.periodo.localeCompare(b.periodo));
 

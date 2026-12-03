@@ -1,3 +1,5 @@
+import { crearCentavos, type Centavos } from "../valores/dinero.js";
+
 const ETIQUETAS_MOTIVO_PASARELA: Record<string, string> = {
   insufficient_funds: "fondos insuficientes",
   card_declined: "tarjeta rechazada",
@@ -25,19 +27,13 @@ export function agruparPor<T>(
   return mapa;
 }
 
-export function sumar<T>(
+export function totalizarCentavos<T>(
   elementos: T[],
-  obtenerValor: (elemento: T) => number,
-): number {
-  return elementos.reduce((total, el) => total + obtenerValor(el), 0);
-}
-
-export function formatearPesosCop(centavos: number): string {
-  return new Intl.NumberFormat("es-CO", {
-    style: "currency",
-    currency: "COP",
-    maximumFractionDigits: 0,
-  }).format(centavos / 100);
+  obtenerValor: (elemento: T) => Centavos,
+): Centavos {
+  let total = 0;
+  for (const elemento of elementos) total += obtenerValor(elemento);
+  return crearCentavos(total, "total de centavos");
 }
 
 export function traducirMotivoPasarela(codigo?: string | null): string {

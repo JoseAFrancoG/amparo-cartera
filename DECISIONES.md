@@ -48,7 +48,7 @@
 
 ## 3. Cómo comprobé que los resultados son correctos
 
-1. **Suite automatizada (`npm test` en `backend/`):** 14 pruebas unitarias ejecutadas sobre los datos reales (`datos/clientes.csv` y `datos/eventos.json`), validando:
+1. **Suite automatizada (`npm test` en `backend/`):** 30 pruebas unitarias ejecutadas sobre los datos reales (`datos/clientes.csv` y `datos/eventos.json`), validando:
    * Conversión horaria `America/Bogota` en borde de mes (`2026-11-01T02:40:00Z` -> `2026-10`) y formato `2024-06` (`"49900.00"` -> `4990000`).
    * Deduplicación de `evt_304a259ba5af9f` (reintento) y `pay_64a8d32c6f71b9` (reemisión).
    * Clasificación exacta al `2026-11-18`: **8 Al día**, **6 En mora** (Diego, Elena, Hugo, Luis, Marta, Nicolás) y **1 Cancelado** (Irene).

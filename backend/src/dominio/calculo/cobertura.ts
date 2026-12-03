@@ -1,18 +1,24 @@
 import type { DetallePagoPeriodo } from "../tipos.js";
-import { formatearPesosCop, traducirMotivoPasarela } from "./utilidades.js";
+import {
+  CERO_CENTAVOS,
+  diferenciaCentavos,
+  formatearCop,
+  type Centavos,
+} from "../valores/dinero.js";
+import { traducirMotivoPasarela } from "./utilidades.js";
 
 export interface ContextoCobertura {
-  valorPlanCentavos: number;
+  valorPlanCentavos: Centavos;
   intentos: DetallePagoPeriodo[];
   exitosos: DetallePagoPeriodo[];
-  montoElegibleCentavos: number;
-  totalReembolsadoCentavos: number;
+  montoElegibleCentavos: Centavos;
+  totalReembolsadoCentavos: Centavos;
 }
 
 export interface ResultadoCobertura {
   cubierto: boolean;
   motivo: string;
-  adeudadoCentavos: number;
+  adeudadoCentavos: Centavos;
 }
 
 type ReglaCobertura = (contexto: ContextoCobertura) => ResultadoCobertura | null;
@@ -30,7 +36,7 @@ const reglas: ReglaCobertura[] = [
             contexto.totalReembolsadoCentavos > 0
               ? "Cubierto (con reembolso parcial)"
               : "Pago aprobado",
-          adeudadoCentavos: 0,
+          adeudadoCentavos: CERO_CENTAVOS,
         }
       : null,
 
@@ -38,9 +44,12 @@ const reglas: ReglaCobertura[] = [
     contexto.montoElegibleCentavos > 0
       ? {
           cubierto: false,
-          motivo: `Pago insuficiente (${formatearPesosCop(contexto.montoElegibleCentavos)} de ${formatearPesosCop(contexto.valorPlanCentavos)})`,
-          adeudadoCentavos:
-            contexto.valorPlanCentavos - contexto.montoElegibleCentavos,
+          motivo: `Pago insuficiente (${formatearCop(contexto.montoElegibleCentavos)} de ${formatearCop(contexto.valorPlanCentavos)})`,
+          adeudadoCentavos: diferenciaCentavos(
+            contexto.valorPlanCentavos,
+            contexto.montoElegibleCentavos,
+            "saldo por pago insuficiente",
+          ),
         }
       : null,
 

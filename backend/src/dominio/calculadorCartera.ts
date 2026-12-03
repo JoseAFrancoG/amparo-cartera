@@ -5,7 +5,7 @@ import { calcularRecaudoPorPeriodo } from "./calculo/recaudo.js";
 import {
   ORDEN_SEVERIDAD,
   agruparPor,
-  sumar,
+  totalizarCentavos,
 } from "./calculo/utilidades.js";
 import { convertirAFechaBogota } from "./fechas.js";
 import type {
@@ -103,11 +103,11 @@ export function calcularCartera(entrada: EntradaCartera): ReporteCartera {
       enMora: clientes.filter((cliente) => cliente.estado === "EN_MORA").length,
       cancelados: clientes.filter((cliente) => cliente.estado === "CANCELADO")
         .length,
-      recaudoNetoTotalCentavos: sumar(
+      recaudoNetoTotalCentavos: totalizarCentavos(
         recaudoPorPeriodo,
         (resumen) => resumen.recaudoNetoCentavos,
       ),
-      saldoMoraTotalCentavos: sumar(
+      saldoMoraTotalCentavos: totalizarCentavos(
         clientes.filter((cliente) => cliente.estado === "EN_MORA"),
         (cliente) => cliente.montoAdeudadoCentavos,
       ),
