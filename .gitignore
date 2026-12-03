@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+*.tsbuildinfo
+*.local.md
+GUIA_SUSTENTACION.local.md

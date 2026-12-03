@@ -1,0 +1,233 @@
+import { convertirAPeriodoBogota } from "./fechas.js";
+import type { EstadoPago, EventoWebhookCrudo } from "./tipos.js";
+
+export type ResultadoEventoNormalizado =
+  | {
+      clase: "pago";
+      pago: {
+        pagoId: string;
+        suscripcionId: string;
+        documentoCliente: string;
+        estado: EstadoPago;
+        montoCentavos: number;
+        moneda: string;
+        periodoFacturacion: string;
+        codigoFallo: string | null;
+        ocurridoEn: string;
+        versionApi: string;
+      };
+    }
+  | {
+      clase: "reembolso";
+      reembolso: {
+        reembolsoId: string;
+        pagoId: string;
+        montoCentavos: number;
+        moneda: string;
+        motivo: string | null;
+        reembolsadoEn: string;
+      };
+    }
+  | {
+      clase: "disputa";
+      disputa: {
+        disputaId: string;
+        pagoId: string;
+        montoCentavos: number;
+        moneda: string;
+        motivo: string | null;
+        abiertaEn: string;
+      };
+    }
+  | {
+      clase: "cancelacion";
+      cancelacion: {
+        suscripcionId: string;
+        documentoCliente: string;
+        motivo: string | null;
+        efectivaEn: string;
+      };
+    }
+  | {
+      clase: "cuarentena";
+      motivo: string;
+    }
+  | {
+      clase: "tipo_desconocido";
+      motivo: string;
+    };
+
+/**
+ * Convierte montos de distintas versiones de API a centavos enteros sin errores de punto flotante.
+ * - 2026-01: entero en centavos (ej. 4990000)
+ * - 2024-06: texto decimal en pesos (ej. "49900.00" -> 4990000)
+ */
+export function convertirMontoACentavos(
+  montoCrudo: unknown,
+  versionApi: string,
+): number | null {
+  if (
+    typeof montoCrudo === "number" &&
+    Number.isInteger(montoCrudo) &&
+    montoCrudo >= 0
+  ) {
+    return versionApi === "2024-06" ? montoCrudo * 100 : montoCrudo;
+  }
+
+  if (typeof montoCrudo === "string") {
+    const limpio = montoCrudo.trim();
+    const coincidencia = /^(\d+)(?:\.(\d{1,2}))?$/.exec(limpio);
+    if (!coincidencia) return null;
+
+    const parteEntera = Number(coincidencia[1]);
+    const decimales = (coincidencia[2] ?? "").padEnd(2, "0");
+    if (versionApi === "2024-06") {
+      return parteEntera * 100 + Number(decimales);
+    }
+    return parteEntera;
+  }
+
+  return null;
+}
+
+function comoTextoNoVacio(valor: unknown): string | null {
+  return typeof valor === "string" && valor.trim().length > 0
+    ? valor.trim()
+    : null;
+}
+
+export function normalizarEventoWebhook(
+  evento: EventoWebhookCrudo,
+): ResultadoEventoNormalizado {
+  const datos = evento.data ?? {};
+
+  if (evento.type === "payment.succeeded" || evento.type === "payment.failed") {
+    const esExitoso = evento.type === "payment.succeeded";
+    const pagoId = comoTextoNoVacio(datos.payment_id);
+    const suscripcionId = comoTextoNoVacio(datos.subscription_id);
+    const documentoCliente = comoTextoNoVacio(datos.customer_document) ?? "";
+    const ocurridoEn = comoTextoNoVacio(
+      esExitoso ? datos.paid_at : datos.failed_at,
+    );
+    const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
+    const montoCentavos = convertirMontoACentavos(
+      datos.amount,
+      evento.api_version,
+    );
+
+    if (!pagoId || !suscripcionId || !ocurridoEn || montoCentavos === null) {
+      return {
+        clase: "cuarentena",
+        motivo: `Evento ${evento.type} incompleto: faltan campos obligatorios (payment_id, subscription_id, amount o fecha).`,
+      };
+    }
+
+    const periodoCrudo = comoTextoNoVacio(datos.billing_period);
+    const periodoFacturacion =
+      periodoCrudo ?? convertirAPeriodoBogota(ocurridoEn);
+
+    return {
+      clase: "pago",
+      pago: {
+        pagoId,
+        suscripcionId,
+        documentoCliente,
+        estado: esExitoso ? "payment.succeeded" : "payment.failed",
+        montoCentavos,
+        moneda,
+        periodoFacturacion,
+        codigoFallo: esExitoso ? null : comoTextoNoVacio(datos.failure_code),
+        ocurridoEn,
+        versionApi: evento.api_version,
+      },
+    };
+  }
+
+  if (evento.type === "payment.refunded") {
+    const reembolsoId = comoTextoNoVacio(datos.refund_id);
+    const pagoId = comoTextoNoVacio(datos.payment_id);
+    const reembolsadoEn = comoTextoNoVacio(datos.refunded_at);
+    const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
+    const montoCentavos = convertirMontoACentavos(
+      datos.amount,
+      evento.api_version,
+    );
+
+    if (!reembolsoId || !pagoId || !reembolsadoEn || montoCentavos === null) {
+      return {
+        clase: "cuarentena",
+        motivo: "Evento payment.refunded incompleto.",
+      };
+    }
+
+    return {
+      clase: "reembolso",
+      reembolso: {
+        reembolsoId,
+        pagoId,
+        montoCentavos,
+        moneda,
+        motivo: comoTextoNoVacio(datos.reason),
+        reembolsadoEn,
+      },
+    };
+  }
+
+  if (evento.type === "payment.disputed") {
+    const disputaId = comoTextoNoVacio(datos.dispute_id);
+    const pagoId = comoTextoNoVacio(datos.payment_id);
+    const abiertaEn = comoTextoNoVacio(datos.opened_at) ?? evento.created_at;
+    const moneda = comoTextoNoVacio(datos.currency) ?? "COP";
+    const montoCentavos = convertirMontoACentavos(
+      datos.amount,
+      evento.api_version,
+    );
+
+    if (!disputaId || !pagoId || montoCentavos === null) {
+      return {
+        clase: "cuarentena",
+        motivo: "Evento payment.disputed incompleto.",
+      };
+    }
+
+    return {
+      clase: "disputa",
+      disputa: {
+        disputaId,
+        pagoId,
+        montoCentavos,
+        moneda,
+        motivo: comoTextoNoVacio(datos.reason),
+        abiertaEn,
+      },
+    };
+  }
+
+  if (evento.type === "subscription.cancelled") {
+    const suscripcionId = comoTextoNoVacio(datos.subscription_id);
+    const efectivaEn = comoTextoNoVacio(datos.effective_at);
+    const documentoCliente = comoTextoNoVacio(datos.customer_document) ?? "";
+
+    if (!suscripcionId || !efectivaEn) {
+      return {
+        clase: "cuarentena",
+        motivo: "Evento subscription.cancelled incompleto.",
+      };
+    }
+
+    return {
+      clase: "cancelacion",
+      cancelacion: {
+        suscripcionId,
+        documentoCliente,
+        motivo: comoTextoNoVacio(datos.reason),
+        efectivaEn,
+      },
+    };
+  }
+
+  return {
+    clase: "tipo_desconocido",
+    motivo: `Tipo de evento no soportado (${evento.type}); registrado para revisión.`,
+  };
+}

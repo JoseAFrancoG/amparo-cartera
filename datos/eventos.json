@@ -1,0 +1,965 @@
+[
+  {
+    "id": "evt_ee261df0f9a7a7",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:00:03Z",
+    "data": {
+      "payment_id": "pay_af1a2a7835319c",
+      "subscription_id": "sub_fcc6ec2e3a9dae",
+      "customer_document": "1012345001",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:00:00Z"
+    }
+  },
+  {
+    "id": "evt_5c3775cdf4b46c",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:02:17Z",
+    "data": {
+      "payment_id": "pay_91636d6257b2aa",
+      "subscription_id": "sub_862b623678a929",
+      "customer_document": "1012345003",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:02:14Z"
+    }
+  },
+  {
+    "id": "evt_b38003f376595c",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:03:24Z",
+    "data": {
+      "payment_id": "pay_79f02b47f8aa57",
+      "subscription_id": "sub_4b35fdc16b7388",
+      "customer_document": "1012345004",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:03:21Z"
+    }
+  },
+  {
+    "id": "evt_3acbd023deda40",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:04:31Z",
+    "data": {
+      "payment_id": "pay_f20b755f9e1645",
+      "subscription_id": "sub_2c7692bdd860a1",
+      "customer_document": "1012345005",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:04:28Z"
+    }
+  },
+  {
+    "id": "evt_8d84873819a5ae",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:05:38Z",
+    "data": {
+      "payment_id": "pay_89856bbe65f542",
+      "subscription_id": "sub_2cca888d9f65d2",
+      "customer_document": "1012345006",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:05:35Z"
+    }
+  },
+  {
+    "id": "evt_11faae4dcf6562",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:08:59Z",
+    "data": {
+      "payment_id": "pay_02efd62cb5ca91",
+      "subscription_id": "sub_11cc10907e53e1",
+      "customer_document": "1012345009",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:08:56Z"
+    }
+  },
+  {
+    "id": "evt_95cd2461cc1459",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:10:06Z",
+    "data": {
+      "payment_id": "pay_628880779a32c5",
+      "subscription_id": "sub_879e4a179c9ac5",
+      "customer_document": "1012345010",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:10:03Z"
+    }
+  },
+  {
+    "id": "evt_3cd7e6ac44d489",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:13:27Z",
+    "data": {
+      "payment_id": "pay_8dfd2e2d63488c",
+      "subscription_id": "sub_d2a50d0a0936e1",
+      "customer_document": "1012345013",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:13:24Z"
+    }
+  },
+  {
+    "id": "evt_67e8bd3acfec5c",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:14:34Z",
+    "data": {
+      "payment_id": "pay_965dc2250a21ce",
+      "subscription_id": "sub_24dcee2d870b00",
+      "customer_document": "1012345014",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:14:31Z"
+    }
+  },
+  {
+    "id": "evt_f961f6ea049691",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T13:15:41Z",
+    "data": {
+      "payment_id": "pay_3d40a671326f75",
+      "subscription_id": "sub_2b68e699be5541",
+      "customer_document": "1012345015",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-01T13:15:38Z"
+    }
+  },
+  {
+    "id": "evt_6b1c976f48593c",
+    "api_version": "2024-06",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-01T14:05:15Z",
+    "data": {
+      "payment_id": "pay_4a408e4e7a0377",
+      "subscription_id": "sub_cb73d267ba3696",
+      "customer_document": "52345007",
+      "amount": "49900.00",
+      "currency": "COP",
+      "paid_at": "2026-08-01T14:05:10Z"
+    }
+  },
+  {
+    "id": "evt_44fd0a96df8e51",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-05T13:01:10Z",
+    "data": {
+      "payment_id": "pay_e7496d3ac76da5",
+      "subscription_id": "sub_05158b93e378a7",
+      "customer_document": "1012345002",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-05T13:01:07Z"
+    }
+  },
+  {
+    "id": "evt_4a51b8913371c0",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-08-15T13:07:52Z",
+    "data": {
+      "payment_id": "pay_c4530d2ef26b77",
+      "subscription_id": "sub_5679e3e8ed22f1",
+      "customer_document": "1012345008",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-08",
+      "paid_at": "2026-08-15T13:07:49Z"
+    }
+  },
+  {
+    "id": "evt_67fdb7155c4dea",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:00:03Z",
+    "data": {
+      "payment_id": "pay_052908471e6b8b",
+      "subscription_id": "sub_fcc6ec2e3a9dae",
+      "customer_document": "1012345001",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:00:00Z"
+    }
+  },
+  {
+    "id": "evt_a037aad1f374b1",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:02:17Z",
+    "data": {
+      "payment_id": "pay_bd10a5a2fe74e2",
+      "subscription_id": "sub_862b623678a929",
+      "customer_document": "1012345003",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:02:14Z"
+    }
+  },
+  {
+    "id": "evt_6c54ffaac4ecc1",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:03:24Z",
+    "data": {
+      "payment_id": "pay_d47e1ab4a54566",
+      "subscription_id": "sub_4b35fdc16b7388",
+      "customer_document": "1012345004",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:03:21Z"
+    }
+  },
+  {
+    "id": "evt_a46c0a4739f69b",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:05:38Z",
+    "data": {
+      "payment_id": "pay_c12f10992b0af9",
+      "subscription_id": "sub_2cca888d9f65d2",
+      "customer_document": "1012345006",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:05:35Z"
+    }
+  },
+  {
+    "id": "evt_7720beaef58727",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:08:59Z",
+    "data": {
+      "payment_id": "pay_8e0b0177895c51",
+      "subscription_id": "sub_11cc10907e53e1",
+      "customer_document": "1012345009",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:08:56Z"
+    }
+  },
+  {
+    "id": "evt_14a62980d66bf3",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:10:06Z",
+    "data": {
+      "payment_id": "pay_015d83ce8da0c6",
+      "subscription_id": "sub_879e4a179c9ac5",
+      "customer_document": "1012345010",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:10:03Z"
+    }
+  },
+  {
+    "id": "evt_e66064b911396c",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:13:27Z",
+    "data": {
+      "payment_id": "pay_6423de5a7c862a",
+      "subscription_id": "sub_d2a50d0a0936e1",
+      "customer_document": "1012345013",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:13:24Z"
+    }
+  },
+  {
+    "id": "evt_04e89db2f732aa",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:14:34Z",
+    "data": {
+      "payment_id": "pay_dd5ffd1b21bbf9",
+      "subscription_id": "sub_24dcee2d870b00",
+      "customer_document": "1012345014",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:14:31Z"
+    }
+  },
+  {
+    "id": "evt_1ea53119cc1b49",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:15:41Z",
+    "data": {
+      "payment_id": "pay_b63f331ec53b82",
+      "subscription_id": "sub_2b68e699be5541",
+      "customer_document": "1012345015",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:15:38Z"
+    }
+  },
+  {
+    "id": "evt_dc70caaee93d2f",
+    "api_version": "2024-06",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T14:02:49Z",
+    "data": {
+      "payment_id": "pay_2d4ef80c45d1ad",
+      "subscription_id": "sub_cb73d267ba3696",
+      "customer_document": "52345007",
+      "amount": "49900.00",
+      "currency": "COP",
+      "paid_at": "2026-09-01T14:02:44Z"
+    }
+  },
+  {
+    "id": "evt_f2fdbfea50ddc9",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-05T13:01:10Z",
+    "data": {
+      "payment_id": "pay_63f4fc582c92b6",
+      "subscription_id": "sub_05158b93e378a7",
+      "customer_document": "1012345002",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-05T13:01:07Z"
+    }
+  },
+  {
+    "id": "evt_7143d1d8c47a88",
+    "api_version": "2026-01",
+    "type": "payment.refunded",
+    "created_at": "2026-09-10T16:20:02Z",
+    "data": {
+      "refund_id": "rfd_7143d1d8c47a88",
+      "payment_id": "pay_6b917f73ff03ca",
+      "amount": 2990000,
+      "currency": "COP",
+      "reason": "customer_request",
+      "refunded_at": "2026-09-10T16:20:00Z"
+    }
+  },
+  {
+    "id": "evt_c11bbc07054fdf",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-01T13:04:31Z",
+    "data": {
+      "payment_id": "pay_6b917f73ff03ca",
+      "subscription_id": "sub_2c7692bdd860a1",
+      "customer_document": "1012345005",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-01T13:04:28Z"
+    }
+  },
+  {
+    "id": "evt_49221cec525140",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-09-15T13:07:52Z",
+    "data": {
+      "payment_id": "pay_e0acc892e85528",
+      "subscription_id": "sub_5679e3e8ed22f1",
+      "customer_document": "1012345008",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-09",
+      "paid_at": "2026-09-15T13:07:49Z"
+    }
+  },
+  {
+    "id": "evt_5afe2bd48387f9",
+    "api_version": "2026-01",
+    "type": "subscription.cancelled",
+    "created_at": "2026-09-20T19:31:05Z",
+    "data": {
+      "subscription_id": "sub_11cc10907e53e1",
+      "customer_document": "1012345009",
+      "reason": "customer_request",
+      "effective_at": "2026-10-01T04:59:59Z"
+    }
+  },
+  {
+    "id": "evt_fea5a4642f3151",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:00:03Z",
+    "data": {
+      "payment_id": "pay_856a5b282752a4",
+      "subscription_id": "sub_fcc6ec2e3a9dae",
+      "customer_document": "1012345001",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:00:00Z"
+    }
+  },
+  {
+    "id": "evt_fc6496845d9ff1",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:02:17Z",
+    "data": {
+      "payment_id": "pay_64a8d32c6f71b9",
+      "subscription_id": "sub_862b623678a929",
+      "customer_document": "1012345003",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:02:14Z"
+    }
+  },
+  {
+    "id": "evt_241ea257547d94",
+    "api_version": "2026-01",
+    "type": "payment.failed",
+    "created_at": "2026-10-01T13:03:24Z",
+    "data": {
+      "payment_id": "pay_c64e00064a47bf",
+      "subscription_id": "sub_4b35fdc16b7388",
+      "customer_document": "1012345004",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "failure_code": "insufficient_funds",
+      "failed_at": "2026-10-01T13:03:21Z"
+    }
+  },
+  {
+    "id": "evt_d1f359d2300aee",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:04:31Z",
+    "data": {
+      "payment_id": "pay_95f49ae6b1c8c6",
+      "subscription_id": "sub_2c7692bdd860a1",
+      "customer_document": "1012345005",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:04:28Z"
+    }
+  },
+  {
+    "id": "evt_d8c691146bd33e",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:05:38Z",
+    "data": {
+      "payment_id": "pay_623e8742487de8",
+      "subscription_id": "sub_2cca888d9f65d2",
+      "customer_document": "1012345006",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:05:35Z"
+    }
+  },
+  {
+    "id": "evt_54c51a3d662cf5",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:08:59Z",
+    "data": {
+      "payment_id": "pay_50b4d00f847f9a",
+      "subscription_id": "sub_11cc10907e53e1",
+      "customer_document": "1012345009",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:08:56Z"
+    }
+  },
+  {
+    "id": "evt_d7974936ae29d9",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:10:06Z",
+    "data": {
+      "payment_id": "pay_c3be53f1f07010",
+      "subscription_id": "sub_879e4a179c9ac5",
+      "customer_document": "1012345010",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:10:03Z"
+    }
+  },
+  {
+    "id": "evt_6d1b98ee8c2278",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:13:27Z",
+    "data": {
+      "payment_id": "pay_6b7f9f742bcdd2",
+      "subscription_id": "sub_d2a50d0a0936e1",
+      "customer_document": "1012345013",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:13:24Z"
+    }
+  },
+  {
+    "id": "evt_87f70c3b6857dc",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-01T13:14:34Z",
+    "data": {
+      "payment_id": "pay_4041cd8024d32c",
+      "subscription_id": "sub_24dcee2d870b00",
+      "customer_document": "1012345014",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:14:31Z"
+    }
+  },
+  {
+    "id": "evt_8b10ee8378470c",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-02T09:14:30Z",
+    "data": {
+      "payment_id": "pay_64a8d32c6f71b9",
+      "subscription_id": "sub_862b623678a929",
+      "customer_document": "1012345003",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-01T13:02:14Z"
+    }
+  },
+  {
+    "id": "evt_06eb1dde34d716",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-03T20:15:05Z",
+    "data": {
+      "payment_id": "pay_cdb6c3ffab31c5",
+      "subscription_id": "sub_2b68e699be5541",
+      "customer_document": "1012345015",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-03T20:15:02Z"
+    }
+  },
+  {
+    "id": "evt_b2283a9f1067c5",
+    "api_version": "2026-01",
+    "type": "payment.failed",
+    "created_at": "2026-10-01T13:14:41Z",
+    "data": {
+      "payment_id": "pay_46dd69ff8607fc",
+      "subscription_id": "sub_2b68e699be5541",
+      "customer_document": "1012345015",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "failure_code": "card_declined",
+      "failed_at": "2026-10-01T13:14:38Z"
+    }
+  },
+  {
+    "id": "evt_5eb7f21d1ed366",
+    "api_version": "2026-01",
+    "type": "payment.failed",
+    "created_at": "2026-10-04T13:03:43Z",
+    "data": {
+      "payment_id": "pay_9b7146edd5a3a9",
+      "subscription_id": "sub_4b35fdc16b7388",
+      "customer_document": "1012345004",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "failure_code": "insufficient_funds",
+      "failed_at": "2026-10-04T13:03:40Z"
+    }
+  },
+  {
+    "id": "evt_304a259ba5af9f",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-05T13:01:10Z",
+    "data": {
+      "payment_id": "pay_cb4ef9130fc555",
+      "subscription_id": "sub_05158b93e378a7",
+      "customer_document": "1012345002",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-05T13:01:07Z"
+    }
+  },
+  {
+    "id": "evt_d6c7e2fb900e0b",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-05T13:11:13Z",
+    "data": {
+      "payment_id": "pay_7498e2faed2df5",
+      "subscription_id": "sub_4145de322372ea",
+      "customer_document": "1.045.778.210",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-05T13:11:10Z"
+    }
+  },
+  {
+    "id": "evt_e7355c7b97e132",
+    "api_version": "2026-01",
+    "type": "payment.refunded",
+    "created_at": "2026-10-12T15:45:14Z",
+    "data": {
+      "refund_id": "rfd_e7355c7b97e132",
+      "payment_id": "pay_623e8742487de8",
+      "amount": 2000000,
+      "currency": "COP",
+      "reason": "service_complaint",
+      "refunded_at": "2026-10-12T15:45:12Z"
+    }
+  },
+  {
+    "id": "evt_304a259ba5af9f",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-05T13:01:10Z",
+    "data": {
+      "payment_id": "pay_cb4ef9130fc555",
+      "subscription_id": "sub_05158b93e378a7",
+      "customer_document": "1012345002",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-05T13:01:07Z"
+    }
+  },
+  {
+    "id": "evt_77e9ca6a0a9871",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-10-15T13:07:52Z",
+    "data": {
+      "payment_id": "pay_468273356757cc",
+      "subscription_id": "sub_5679e3e8ed22f1",
+      "customer_document": "1012345008",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-10",
+      "paid_at": "2026-10-15T13:07:49Z"
+    }
+  },
+  {
+    "id": "evt_c4a79bb9823f18",
+    "api_version": "2026-01",
+    "type": "payment.disputed",
+    "created_at": "2026-10-20T18:02:55Z",
+    "data": {
+      "dispute_id": "dsp_20858fd746fd24",
+      "payment_id": "pay_6b7f9f742bcdd2",
+      "amount": 7990000,
+      "currency": "COP",
+      "reason": "unrecognized_charge",
+      "opened_at": "2026-10-20T18:02:50Z"
+    }
+  },
+  {
+    "id": "evt_b148d4901ed96f",
+    "api_version": "2024-06",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T02:40:05Z",
+    "data": {
+      "payment_id": "pay_217e7e93856a0d",
+      "subscription_id": "sub_cb73d267ba3696",
+      "customer_document": "52345007",
+      "amount": "49900.00",
+      "currency": "COP",
+      "paid_at": "2026-11-01T02:40:00Z"
+    }
+  },
+  {
+    "id": "evt_5837a8e0fa80a6",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:00:03Z",
+    "data": {
+      "payment_id": "pay_30d0ea1ffde1d0",
+      "subscription_id": "sub_fcc6ec2e3a9dae",
+      "customer_document": "1012345001",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:00:00Z"
+    }
+  },
+  {
+    "id": "evt_6eba1f4c282e07",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:02:17Z",
+    "data": {
+      "payment_id": "pay_a38f10ff52d9c7",
+      "subscription_id": "sub_862b623678a929",
+      "customer_document": "1012345003",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:02:14Z"
+    }
+  },
+  {
+    "id": "evt_bb9c6c194aeeae",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:03:24Z",
+    "data": {
+      "payment_id": "pay_7e645eba230918",
+      "subscription_id": "sub_4b35fdc16b7388",
+      "customer_document": "1012345004",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:03:21Z"
+    }
+  },
+  {
+    "id": "evt_64345020e1b27b",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:04:31Z",
+    "data": {
+      "payment_id": "pay_4cb0a2d7b43ff3",
+      "subscription_id": "sub_2c7692bdd860a1",
+      "customer_document": "1012345005",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:04:28Z"
+    }
+  },
+  {
+    "id": "evt_a08a9c93ae631b",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:05:38Z",
+    "data": {
+      "payment_id": "pay_4630535e2f12e7",
+      "subscription_id": "sub_2cca888d9f65d2",
+      "customer_document": "1012345006",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:05:35Z"
+    }
+  },
+  {
+    "id": "evt_3dd48e37af5b96",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:09:13Z",
+    "data": {
+      "payment_id": "pay_3973f68352312c",
+      "subscription_id": "sub_879e4a179c9ac5",
+      "customer_document": "1012345010",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:09:10Z"
+    }
+  },
+  {
+    "id": "evt_08352420825463",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:11:34Z",
+    "data": {
+      "payment_id": "pay_86332031b6bd70",
+      "subscription_id": "sub_879e4a179c9ac5",
+      "customer_document": "1012345010",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:11:31Z"
+    }
+  },
+  {
+    "id": "evt_faf8f22c5b9acd",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:13:27Z",
+    "data": {
+      "payment_id": "pay_ee44bb09d7e397",
+      "subscription_id": "sub_d2a50d0a0936e1",
+      "customer_document": "1012345013",
+      "amount": 7990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:13:24Z"
+    }
+  },
+  {
+    "id": "evt_0b660ea48a2aff",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:14:34Z",
+    "data": {
+      "payment_id": "pay_376772c3a8f874",
+      "subscription_id": "sub_24dcee2d870b00",
+      "customer_document": "1012345014",
+      "amount": 1990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:14:31Z"
+    }
+  },
+  {
+    "id": "evt_b5d7d1869731f7",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-01T13:15:41Z",
+    "data": {
+      "payment_id": "pay_a89a8fbe184bf0",
+      "subscription_id": "sub_2b68e699be5541",
+      "customer_document": "1012345015",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-01T13:15:38Z"
+    }
+  },
+  {
+    "id": "evt_d6c2e576319b0e",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-02T17:48:13Z",
+    "data": {
+      "payment_id": "pay_ef5ef238aca55a",
+      "subscription_id": "sub_7992833c8baa1f",
+      "customer_document": "1099999999",
+      "amount": 4990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-02T17:48:10Z"
+    }
+  },
+  {
+    "id": "evt_2dd90d98188116",
+    "api_version": "2024-06",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-03T15:00:26Z",
+    "data": {
+      "payment_id": "pay_a15be00ad49dd4",
+      "subscription_id": "sub_cb73d267ba3696",
+      "customer_document": "52345007",
+      "amount": "49900.00",
+      "currency": "COP",
+      "paid_at": "2026-11-03T15:00:21Z"
+    }
+  },
+  {
+    "id": "evt_2ecd9a563720c1",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-05T13:01:10Z",
+    "data": {
+      "payment_id": "pay_cbdccbdfd56ad1",
+      "subscription_id": "sub_05158b93e378a7",
+      "customer_document": "1012345002",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-05T13:01:07Z"
+    }
+  },
+  {
+    "id": "evt_7a1f3d5509a5a5",
+    "api_version": "2026-01",
+    "type": "payment.succeeded",
+    "created_at": "2026-11-05T13:11:13Z",
+    "data": {
+      "payment_id": "pay_f8427c60b98738",
+      "subscription_id": "sub_4145de322372ea",
+      "customer_document": "CC 1045778210",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "paid_at": "2026-11-05T13:11:10Z"
+    }
+  },
+  {
+    "id": "evt_dfdd640d1fc67f",
+    "api_version": "2026-01",
+    "type": "payment.refunded",
+    "created_at": "2026-11-06T14:10:02Z",
+    "data": {
+      "refund_id": "rfd_dfdd640d1fc67f",
+      "payment_id": "pay_51cf95309879e5",
+      "amount": 4990000,
+      "currency": "COP",
+      "reason": "duplicate",
+      "refunded_at": "2026-11-06T14:10:00Z"
+    }
+  },
+  {
+    "id": "evt_ae93801a5376c8",
+    "api_version": "2026-01",
+    "type": "payment.failed",
+    "created_at": "2026-11-07T11:22:09Z",
+    "data": {
+      "amount": 4990000,
+      "currency": "COP"
+    }
+  },
+  {
+    "id": "evt_c2bdbb54b5ebf5",
+    "api_version": "2026-01",
+    "type": "payment.failed",
+    "created_at": "2026-11-15T13:07:52Z",
+    "data": {
+      "payment_id": "pay_a710d6eed17272",
+      "subscription_id": "sub_5679e3e8ed22f1",
+      "customer_document": "1012345008",
+      "amount": 2990000,
+      "currency": "COP",
+      "billing_period": "2026-11",
+      "failure_code": "insufficient_funds",
+      "failed_at": "2026-11-15T13:07:49Z"
+    }
+  }
+]

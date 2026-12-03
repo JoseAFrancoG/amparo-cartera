@@ -1,0 +1,16 @@
+documento,nombre,plan,valor_plan,fecha_inicio,dia_cobro,subscription_id
+1012345001,Ana Rojas,Familiar,49900,2026-08-01,1,sub_fcc6ec2e3a9dae
+1012345002,Bruno Salcedo,Básico,29900,2026-08-05,5,sub_05158b93e378a7
+1012345003,Carla Mendoza,Premium,79900,2026-08-01,1,sub_862b623678a929
+1012345004,Diego Paredes,Familiar,49900,2026-08-01,1,sub_4b35fdc16b7388
+1012345005,Elena Vargas,Básico,29900,2026-08-01,1,sub_2c7692bdd860a1
+1012345006,Fabio Quintero,Premium,79900,2026-08-01,1,sub_2cca888d9f65d2
+52345007,Gloria Nieto,Familiar,49900,2026-08-01,1,sub_cb73d267ba3696
+1012345008,Hugo Lozano,Básico,29900,2026-08-15,15,sub_5679e3e8ed22f1
+1012345009,Irene Cabrera,Familiar,49900,2026-08-01,1,sub_11cc10907e53e1
+1012345010,Jorge Almanza,Premium,79900,2026-08-01,1,sub_879e4a179c9ac5
+1045778210,Karen Ospina,Básico,29900,2026-10-05,5,sub_4145de322372ea
+1012345012,Luis Barrera,Familiar,49900,2026-09-01,1,sub_7f8ec2d6b3d5cd
+1012345013,Marta Cifuentes,Premium,79900,2026-08-01,1,sub_d2a50d0a0936e1
+1012345014,Nicolás Herrera,Básico,29900,2026-08-01,1,sub_24dcee2d870b00
+1012345015,Olga Pinzón,Familiar,49900,2026-08-01,1,sub_2b68e699be5541
