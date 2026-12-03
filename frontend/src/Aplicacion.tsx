@@ -1,5 +1,4 @@
 import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import SearchIcon from "@mui/icons-material/Search";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
@@ -136,29 +135,46 @@ export default function Aplicacion() {
             </Typography>
           </Box>
 
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <TextField
-              size="small"
-              type="date"
-              label="Fecha de corte"
-              value={fechaCorte}
-              onChange={(evento) => {
-                if (evento.target.value) setFechaCorte(evento.target.value);
-              }}
-              InputLabelProps={{ shrink: true }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <CalendarTodayIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-              }}
+          <Stack
+            direction="row"
+            spacing={1.5}
+            alignItems="center"
+            flexWrap="wrap"
+          >
+            <Stack
+              direction="row"
+              spacing={1}
+              alignItems="center"
               sx={{
-                bgcolor: "background.paper",
-                borderRadius: 1,
-                "& .MuiInputBase-root": { bgcolor: "background.paper" },
+                bgcolor: "rgba(255, 255, 255, 0.12)",
+                px: 1.5,
+                py: 0.5,
+                borderRadius: 1.5,
               }}
-            />
+            >
+              <Typography
+                variant="body2"
+                fontWeight={500}
+                sx={{ color: "common.white", whiteSpace: "nowrap" }}
+              >
+                Fecha de corte
+              </Typography>
+              <TextField
+                size="small"
+                type="date"
+                hiddenLabel
+                inputProps={{ "aria-label": "Fecha de corte" }}
+                value={fechaCorte}
+                onChange={(evento) => {
+                  if (evento.target.value) setFechaCorte(evento.target.value);
+                }}
+                sx={{
+                  bgcolor: "background.paper",
+                  borderRadius: 1,
+                  "& .MuiInputBase-input": { py: 0.75, fontSize: "0.875rem" },
+                }}
+              />
+            </Stack>
             {fechaCorte !== FECHA_CORTE_DEFECTO && (
               <Button
                 variant="outlined"
