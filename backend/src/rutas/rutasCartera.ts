@@ -26,6 +26,17 @@ function esFechaValida(fecha: string): boolean {
   );
 }
 
+const esquemaCartera = {
+  querystring: {
+    type: "object",
+    properties: {
+      cutoff: { type: "string" },
+      status: { type: "string", enum: ["AL_DIA", "EN_MORA", "CANCELADO"] },
+    },
+    additionalProperties: false,
+  },
+};
+
 interface OpcionesRutasCartera {
   servicioCartera: ServicioCartera;
 }
@@ -41,26 +52,30 @@ export const rutasCartera: FastifyPluginAsync<OpcionesRutasCartera> = async (
 
   aplicacion.get<{
     Querystring: { cutoff?: string; status?: EstadoCliente };
-  }>("/api/cartera", async (solicitud) => {
-    const fechaCorte = solicitud.query.cutoff ?? FECHA_CORTE_DEFECTO;
-    if (!esFechaValida(fechaCorte)) {
-      throw new ErrorValidacion(
-        "El parámetro cutoff debe ser una fecha válida con formato AAAA-MM-DD",
-      );
-    }
+  }>(
+    "/api/cartera",
+    { schema: esquemaCartera },
+    async (solicitud) => {
+      const fechaCorte = solicitud.query.cutoff ?? FECHA_CORTE_DEFECTO;
+      if (!esFechaValida(fechaCorte)) {
+        throw new ErrorValidacion(
+          "El parámetro cutoff debe ser una fecha válida con formato AAAA-MM-DD",
+        );
+      }
 
-    const reporte = await opciones.servicioCartera.obtenerReporte(fechaCorte);
-    const filtroEstado = solicitud.query.status;
+      const reporte = await opciones.servicioCartera.obtenerReporte(fechaCorte);
+      const filtroEstado = solicitud.query.status;
 
-    if (filtroEstado) {
-      return {
-        ...reporte,
-        clientes: reporte.clientes.filter(
-          (cliente) => cliente.estado === filtroEstado,
-        ),
-      };
-    }
+      if (filtroEstado) {
+        return {
+          ...reporte,
+          clientes: reporte.clientes.filter(
+            (cliente) => cliente.estado === filtroEstado,
+          ),
+        };
+      }
 
-    return reporte;
-  });
+      return reporte;
+    },
+  );
 };
