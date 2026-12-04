@@ -1,5 +1,6 @@
 export type EstadoCliente = "AL_DIA" | "EN_MORA" | "CANCELADO";
 export type EstadoPago = "payment.succeeded" | "payment.failed";
+export type OpcionFiltro = "TODOS" | EstadoCliente;
 
 export interface DetallePagoPeriodo {
   pagoId: string;

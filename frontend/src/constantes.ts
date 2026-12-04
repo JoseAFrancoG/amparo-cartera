@@ -1,0 +1,1 @@
+export const FECHA_CORTE_DEFECTO = "2026-11-18";
